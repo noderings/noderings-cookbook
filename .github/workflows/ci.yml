@@ -31,10 +31,11 @@ jobs:
           persist-credentials: false
       - name: Install Cinc Workstation
         run: command -v cookstyle >/dev/null || curl -fsSL https://omnitruck.cinc.sh/install.sh | sudo bash -s -- -P cinc-workstation -v 26
+      # The same rake tasks as the local `make check`.
       - name: Cookstyle
-        run: cookstyle --display-cop-names --extra-details
+        run: cinc exec rake style
       - name: ChefSpec
-        run: cinc exec rspec
+        run: cinc exec rake spec
 
   markdown-yaml:
     # Pushes to main run on the org runner; pull requests and everything else stay GitHub-hosted.
@@ -44,6 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # This action release bundles markdownlint-cli2 0.24.2, the version the Rakefile uses.
       - uses: DavidAnson/markdownlint-cli2-action@36744e48c825cb8d549f6353f8837505de1922c7 # v25.1.0
         with:
           globs: "**/*.md"
@@ -53,7 +55,7 @@ jobs:
           python-version: "3.13"
       - name: yamllint
         run: |
-          pip install yamllint
+          pip install yamllint==1.38.0
           yamllint .
 
   # Calls the real NodeRings API. Runs when the NODERINGS_TOKEN secret is set,

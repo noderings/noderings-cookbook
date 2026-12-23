@@ -65,6 +65,7 @@ kitchen*.yml
 mlc_config.json
 Procfile
 Rakefile
+Makefile
 spec/*
 test/*
 
@@ -113,3 +114,10 @@ Vagrantfile
 .release-please-manifest.json
 release-please-config.json
 version.txt
+
+# Agent and git hook files #
+############################
+AGENTS.md
+CLAUDE.md
+.claude/*
+.githooks/*

@@ -1,3 +1,11 @@
 ---
 require:
   - cookstyle
+
+# A `rubocop:disable` that no longer hides anything is an offense, and a block-level
+# disable must be closed with `rubocop:enable`.
+Lint/RedundantCopDisableDirective:
+  Enabled: true
+
+Lint/MissingCopEnableDirective:
+  Enabled: true
