@@ -46,7 +46,7 @@ jobs:
         with:
           persist-credentials: false
       # This action release bundles markdownlint-cli2 0.24.2, the version the Rakefile uses.
-      - uses: DavidAnson/markdownlint-cli2-action@36744e48c825cb8d549f6353f8837505de1922c7 # v25.1.0
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: "**/*.md"
       # The org runner has no yamllint preinstalled (GitHub-hosted images do).
